@@ -1,0 +1,44 @@
+name: Sync GitHub Star Lists
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (report only, no changes)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+      lists_private:
+        description: "Create new lists as private?"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+jobs:
+  sync-lists:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Sync catalog categories to GitHub Star Lists
+        env:
+          GITHUB_TOKEN: ${{ secrets.STARRED_REPOS_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          LISTS_PRIVATE: ${{ inputs.lists_private || 'false' }}
+        run: python scripts/sync_github_lists.py
