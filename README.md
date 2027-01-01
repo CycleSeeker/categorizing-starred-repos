@@ -9,9 +9,9 @@ A semi-automated, AI-assisted system for organizing GitHub starred repositories 
 ## 📊 Catalog Stats / آمار کاتالوگ
 
 <!-- CATALOG_STATS_START -->
-**Total repos / تعداد کل ریپوها:** 57  
-**Needs review / نیازمند بررسی:** 0  
-**Last updated / آخرین به‌روزرسانی:** 2026-09-19 10:46:46 UTC  
+**Total repos / تعداد کل ریپوها:** 318  
+**Needs review / نیازمند بررسی:** 5  
+**Last updated / آخرین به‌روزرسانی:** 2027-01-01 19:42:00 UTC  
 
 **🌟My full categorized list in [`CATALOG.md`](./CATALOG.md).**
 <!-- CATALOG_STATS_END -->
